@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Azure & Verdant LIFESTYLE — Issue No. 1: Quiet Luxury.">
+<meta name="theme-color" content="#15263D">
+<title>Azure & Verdant LIFESTYLE | Quiet Luxury</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#15263D;
+  --sage:#788876;
+  --ivory:#F3EEE4;
+  --brass:#B08A4A;
+  --mustard:#B8832C;
+  --charcoal:#202020;
+  --white:#FFFDF9;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"DM Sans", system-ui, sans-serif;
+  --edge:1px solid rgba(21,38,61,0.14);
+  --maxw:1180px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ivory);
+  color:var(--charcoal);
+  font-family:var(--sans);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+.eyebrow{
+  font-family:var(--sans);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--mustard);
+}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;color:var(--navy);}
+.serif-italic{font-style:italic;font-weight:500;}
+p{margin:0 0 1.1em;}
+.hairline{border:none;border-top:1px solid rgba(176,138,74,0.4);margin:0;}
+
+/* ---------- brand color bar / scroll progress + palette legend ---------- */
+.colorbar{
+  position:fixed;top:0;left:0;right:0;height:5px;z-index:60;
+  display:flex;background:rgba(21,38,61,0.08);
+}
+.colorbar-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--navy),var(--sage),var(--brass),var(--mustard));
+  transition:width 0.08s linear;
+}
+@media (prefers-reduced-motion: reduce){
+  .colorbar-fill{transition:none;}
+}
+
+/* ---------- nav ---------- */
+header.masthead{
+  position:sticky;top:5px;z-index:50;
+  background:rgba(243,238,228,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:var(--edge);
+}
+.masthead-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 28px;max-width:var(--maxw);margin:0 auto;gap:16px;
+}
+.brand{
+  font-family:var(--serif);font-weight:600;font-size:20px;color:var(--navy);
+  letter-spacing:0.02em;white-space:nowrap;
+}
+.brand span{color:var(--brass);}
+.brand small{
+  display:block;font-family:var(--sans);font-weight:700;font-size:10px;
+  letter-spacing:0.28em;color:var(--sage);margin-top:1px;
+}
+nav.primary-nav{
+  display:flex;gap:22px;overflow-x:auto;
+  font-size:13px;font-weight:600;letter-spacing:0.04em;
+  scrollbar-width:none;
+}
+nav.primary-nav::-webkit-scrollbar{display:none;}
+nav.primary-nav a{
+  white-space:nowrap;text-decoration:none;color:var(--navy);
+  padding-bottom:4px;border-bottom:2px solid transparent;
+}
+nav.primary-nav a:hover{border-color:var(--mustard);}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.7s ease, transform 0.7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+}
+
+/* ---------- photo placeholder handling ---------- */
+.photo{
+  position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;
+  background:var(--navy);
+}
+.photo.wide{aspect-ratio:16/10;}
+.photo.tall{aspect-ratio:2/3;}
+.photo img{width:100%;height:100%;object-fit:cover;}
+.photo.img-missing{
+  background:
+    repeating-linear-gradient(135deg, rgba(255,253,249,0.06) 0 2px, transparent 2px 14px),
+    linear-gradient(160deg,var(--navy),var(--sage));
+  display:flex;align-items:flex-end;
+}
+.photo.img-missing img{display:none;}
+.photo.img-missing::after{
+  content:"Replace image — " attr(data-file);
+  color:var(--white);font-family:var(--sans);font-size:12px;font-weight:600;
+  letter-spacing:0.03em;padding:14px;background:rgba(21,38,61,0.55);width:100%;
+}
+figcaption{
+  font-size:12px;color:var(--sage);margin-top:10px;font-style:italic;
+  font-family:var(--serif);font-size:15px;
+}
+
+/* ---------- hero (full cover) ---------- */
+.hero{position:relative;background:var(--navy);}
+.hero .photo{aspect-ratio:auto;}
+.hero .photo img{width:100%;height:auto;object-fit:contain;}
+.hero-strip{
+  background:var(--navy);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px 20px;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--white);text-decoration:none;font-weight:600;font-size:13px;
+  letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid var(--brass);
+  padding-bottom:4px;
+}
+
+/* ---------- advertisement page ---------- */
+.ad-page{position:relative;background:var(--charcoal);}
+.ad-tag{
+  position:absolute;top:18px;left:18px;z-index:2;
+  font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:0.22em;
+  text-transform:uppercase;color:rgba(255,253,249,0.75);
+  background:rgba(0,0,0,0.35);padding:6px 10px;
+}
+.ad-page .photo{aspect-ratio:auto;}
+.ad-page .photo img{width:100%;height:auto;}
+.ad-spread{display:grid;grid-template-columns:1fr;}
+@media (min-width:700px){
+  .ad-spread{grid-template-columns:1fr 1fr;}
+}
+
+/* ---------- sections generic ---------- */
+section{padding:96px 0;}
+section.tint{background:var(--white);}
+.section-head{max-width:640px;margin-bottom:48px;}
+.section-head h2{font-size:clamp(30px,4vw,46px);margin-top:8px;}
+
+/* ---------- editor's letter ---------- */
+.letter-grid{display:grid;grid-template-columns:1fr;gap:32px;}
+.letter p:first-of-type::first-letter{
+  font-family:var(--serif);font-size:64px;line-height:0.75;float:left;
+  padding:8px 10px 0 0;color:var(--brass);font-weight:600;
+}
+.signoff{font-family:var(--serif);font-style:italic;color:var(--navy);margin-top:18px;}
+
+/* ---------- contents ---------- */
+.toc-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(176,138,74,0.4);}
+.toc-list li{
+  display:flex;align-items:baseline;gap:20px;padding:22px 0;
+  border-bottom:1px solid rgba(176,138,74,0.4);
+}
+.toc-list .folio{
+  font-family:var(--serif);font-size:20px;color:var(--sage);min-width:28px;
+}
+.toc-list a{text-decoration:none;}
+.toc-list h3{font-size:24px;transition:color 0.2s ease;}
+.toc-list a:hover h3{color:var(--brass);}
+.toc-dek{font-size:14px;color:#54605c;margin-top:4px;}
+.toc-arrow{margin-left:auto;font-size:20px;color:var(--brass);align-self:center;}
+
+/* ---------- features ---------- */
+.feature{padding:88px 0;}
+.feature:nth-of-type(even){background:var(--navy);color:var(--ivory);}
+.feature:nth-of-type(even) h2, .feature:nth-of-type(even) .eyebrow{color:var(--ivory);}
+.feature:nth-of-type(even) .eyebrow{color:var(--brass);}
+.feature-grid{
+  display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
+}
+@media (min-width:860px){
+  .feature-grid{grid-template-columns:1fr 1fr;gap:64px;}
+  .feature-grid.flip .photo-col{order:2;}
+}
+.feature h2{font-size:clamp(30px,4vw,44px);margin:8px 0 18px;}
+.pullquote{
+  font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4;
+  color:var(--brass);margin:22px 0;padding-left:18px;border-left:3px solid var(--brass);
+}
+.pullquote cite{
+  display:block;font-style:normal;font-family:var(--sans);font-size:11px;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--sage);margin-top:8px;
+}
+.callout-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px;}
+.callout-list li{padding-left:16px;border-left:2px solid var(--brass);}
+.callout-list b{
+  display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;
+  letter-spacing:0.09em;text-transform:uppercase;margin-bottom:3px;
+}
+.feature:nth-of-type(even) .callout-list b{color:var(--brass);}
+.feature:nth-of-type(odd) .callout-list b{color:var(--navy);}
+.callout-list p{font-size:14.5px;margin-bottom:0;}
+
+/* ---------- moodboard ---------- */
+.moodboard{background:var(--white);}
+.moodboard-intro{max-width:680px;margin-bottom:44px;}
+.corkboard{
+  display:grid;grid-template-columns:1fr;gap:56px 32px;
+}
+@media (min-width:700px){
+  .corkboard{grid-template-columns:repeat(3,1fr);}
+}
+.pinned{
+  position:relative;
+  background:var(--white);padding:14px 14px 30px;
+  box-shadow:0 18px 34px rgba(21,38,61,0.18);
+  max-width:340px;margin:0 auto;
+}
+.pinned:nth-child(1){transform:rotate(-1.6deg);}
+.pinned:nth-child(2){transform:rotate(1.1deg);}
+.pinned:nth-child(3){transform:rotate(-0.8deg);}
+.pinned::before{
+  content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #e6c78a, var(--brass) 70%);
+  box-shadow:0 3px 6px rgba(0,0,0,0.35);
+}
+.pinned img{width:100%;height:auto;}
+.pinned figcaption{margin-top:10px;color:#54605c;font-size:13px;text-align:center;}
+
+/* ---------- palette / colophon ---------- */
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(21,38,61,0.14);border:1px solid rgba(21,38,61,0.14);}
+.swatch{background:var(--ivory);padding:26px 22px;}
+.swatch-color{width:100%;height:64px;border-radius:2px;margin-bottom:14px;}
+.swatch h3{font-size:19px;margin-bottom:2px;}
+.swatch .hex{font-family:var(--sans);font-size:12px;letter-spacing:0.05em;color:var(--sage);text-transform:uppercase;}
+.swatch p{font-size:13.5px;color:#4b544f;margin-top:10px;margin-bottom:0;}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy);color:rgba(243,238,228,0.75);padding:56px 0 40px;}
+.footer-grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start;}
+footer .brand{color:var(--ivory);}
+footer .brand span{color:var(--brass);}
+.masthead-credits{display:flex;flex-wrap:wrap;gap:32px;font-size:13px;}
+.masthead-credits div b{display:block;color:var(--ivory);font-weight:600;font-size:12px;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;}
+.fine{font-size:12px;margin-top:36px;opacity:0.6;border-top:1px solid rgba(243,238,228,0.15);padding-top:20px;}
+
+@media (max-width:640px){
+  section{padding:64px 0;}
+  .feature{padding:56px 0;}
+}
+</style>
+</head>
+<body>
+
+<div class="colorbar"><div class="colorbar-fill" id="colorbarFill"></div></div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">Azure <span>&amp;</span> Verdant
+      <small>LIFESTYLE</small>
+    </div>
+    <nav class="primary-nav">
+      <a href="#letter">Editor's Letter</a>
+      <a href="#contents">Contents</a>
+      <a href="#feature-01">Features</a>
+      <a href="#moodboard">Moodboard</a>
+      <a href="#palette">Palette</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO / COVER ================= -->
+<section class="hero" style="padding:0;">
+  <div class="photo">
+    <img class="editorial-photo" src="images/cover.jpg" alt="Issue No. 1 cover: Quiet Luxury — a sunlit tablescape of candles, a decanter, and a white ceramic vase" data-file="images/cover.jpg">
+  </div>
+  <div class="hero-strip">
+    <a class="hero-cta" href="#letter">Begin Reading ↓</a>
+  </div>
+</section>
+
+<!-- ================= ADVERTISEMENT ================= -->
+<section class="ad-page" style="padding:0;">
+  <div class="ad-tag">Advertisement</div>
+  <div class="ad-spread">
+    <div class="photo">
+      <img class="editorial-photo" src="images/ad-campaign.jpg" alt="Azure & Verdant brand campaign image, first look" data-file="images/ad-campaign.jpg">
+    </div>
+    <div class="photo">
+      <img class="editorial-photo" src="images/ad-campaign-2.jpg" alt="Azure & Verdant brand campaign image, second look" data-file="images/ad-campaign-2.jpg">
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDITOR'S LETTER ================= -->
+<section id="letter" class="tint">
+  <div class="wrap letter reveal">
+    <div class="section-head">
+      <div class="eyebrow">Editor's Letter</div>
+      <h2>Two Colors, One House</h2>
+    </div>
+    <div class="letter-grid">
+      <p>Every home holds two elements in quiet conversation: the blue of far horizons and the green of growing things. One is still — the color of water at rest, of a room at the end of the day. The other is restless — the color of a leaf turning toward light, of something that insists on continuing to grow. Most houses lean toward one and neglect the other. The stillest rooms can feel cold. The most living ones can feel unfinished.</p>
+      <p>This first issue is built around the idea that a home is at its best when it holds both at once — the kind of quiet luxury that comes from restraint, not excess. We visited rooms where a single brass fitting catches the last light of the afternoon, consoles designed around a well-placed lamp, and tabletops arranged less for storage than for the pleasure of looking. Nothing here is about acquiring more. It is about noticing what you already have, and giving it somewhere honest to sit.</p>
+      <p class="signoff">— The Editors, Azure &amp; Verdant</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTENTS ================= -->
+<section id="contents">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">In This Issue</div>
+      <h2>Contents</h2>
+    </div>
+    <ul class="toc-list">
+      <li>
+        <span class="folio">01</span>
+        <a href="#feature-01">
+          <h3>Modern Comfort, Timeless Layers</h3>
+          <div class="toc-dek">Inside a living room built on layered texture, ambient light, and bold contrast.</div>
+        </a>
+        <span class="toc-arrow">→</span>
+      </li>
+      <li>
+        <span class="folio">02</span>
+        <a href="#feature-02">
+          <h3>Curated Opulence: The Brass Revival</h3>
+          <div class="toc-dek">A tabletop vignette where mustard velvet meets the sculptural precision of aged brass.</div>
+        </a>
+        <span class="toc-arrow">→</span>
+      </li>
+      <li>
+        <span class="folio">03</span>
+        <a href="#feature-03">
+          <h3>The Textured Sanctuary</h3>
+          <div class="toc-dek">Elevating the media wall with warm slatted wood and brushed-gold hardware.</div>
+        </a>
+        <span class="toc-arrow">→</span>
+      </li>
+      <li>
+        <span class="folio">04</span>
+        <a href="#moodboard">
+          <h3>The Moodboard</h3>
+          <div class="toc-dek">Three pages we're saving, pinned to the wall for what they might become.</div>
+        </a>
+        <span class="toc-arrow">→</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FEATURE 01 ================= -->
+<section id="feature-01" class="feature">
+  <div class="wrap">
+    <div class="feature-grid reveal">
+      <div class="photo-col">
+        <figure>
+          <div class="photo tall">
+            <img class="editorial-photo" src="images/feature-living-room.jpg" alt="A living room with a mustard velvet sofa, brass accents, and a staircase in the background" data-file="images/feature-living-room.jpg">
+          </div>
+          <figcaption>Living room lux — mid-century modern, eclectic glam.</figcaption>
+        </figure>
+      </div>
+      <div class="text-col">
+        <div class="eyebrow">Feature 01</div>
+        <h2>Modern Comfort, Timeless Layers</h2>
+        <p>This living room blends modern sophistication with timeless warmth. Rich textures, layered lighting, and thoughtful contrasts come together to create a space that feels refined, inviting, and effortlessly balanced.</p>
+        <ul class="callout-list">
+          <li><b>Layered Textures</b><p>Mixing plush velvet, soft fabrics, and natural finishes adds depth and comfort.</p></li>
+          <li><b>Ambient Lighting</b><p>Layered lighting with table lamps and natural light enhances the mood and highlights architectural details.</p></li>
+          <li><b>Bold Contrasts</b><p>The interplay of dark and light, warm and cool, creates visual interest while maintaining harmony.</p></li>
+          <li><b>Curated Details</b><p>Thoughtfully selected accessories and art bring personality and a sense of story to the space.</p></li>
+        </ul>
+        <p class="pullquote">"Good design is in the details — layered with intention, balanced with care, and always tailored to the way you live."<cite>Azure &amp; Verdant Lifestyle</cite></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURE 02 ================= -->
+<section id="feature-02" class="feature">
+  <div class="wrap">
+    <div class="feature-grid flip reveal">
+      <div class="photo-col">
+        <figure>
+          <div class="photo">
+            <img class="editorial-photo" src="images/feature-brass.jpg" alt="A brass candlestick, a gold bowl with a lavender interior, and a plant on a mustard velvet surface" data-file="images/feature-brass.jpg">
+          </div>
+          <figcaption>Mustard velvet meets aged brass on a quiet tabletop.</figcaption>
+        </figure>
+      </div>
+      <div class="text-col">
+        <div class="eyebrow">Feature 02</div>
+        <h2>Curated Opulence: The Brass Revival</h2>
+        <p>In this intimate vignette, the tactile warmth of mustard velvet meets the sculptural precision of aged brass. A pair of turned candlesticks stand watch over a gold-lined ceramic vessel, its unexpected lavender interior giving the whole arrangement a quiet focal point.</p>
+        <p>Nearby, a stack of well-loved books and a single trailing houseplant round out the scene — proof that texture and a little curated metalwork can carry a corner of a room on their own.</p>
+        <p class="pullquote">"Brass doesn't shout. Give it a candle and a little velvet, and it does all the talking a room needs."<cite>Azure &amp; Verdant Lifestyle</cite></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURE 03 ================= -->
+<section id="feature-03" class="feature">
+  <div class="wrap">
+    <div class="feature-grid reveal">
+      <div class="photo-col">
+        <figure>
+          <div class="photo wide">
+            <img class="editorial-photo" src="images/feature-media-wall.jpg" alt="A navy blue media console with brass hardware set against a slatted wood accent wall" data-file="images/feature-media-wall.jpg">
+          </div>
+          <figcaption>A media wall that doesn't announce itself as one.</figcaption>
+        </figure>
+      </div>
+      <div class="text-col">
+        <div class="eyebrow">Feature 03</div>
+        <h2>The Textured Sanctuary</h2>
+        <p>This media wall seamlessly integrates a mid-century modern aesthetic with contemporary flair. The warm, slatted wood feature wall uses vertical lines to create texture and draw the eye — a technique that visually expands the height of the space while cleverly concealing cabling.</p>
+        <p>The rich navy console, featuring geometric relief patterns, adds depth and contrasting color, complemented by brushed gold hardware. Classic plaster busts and curated vessels are carefully staged to balance the clean lines, while integrated LED strip lighting behind the console provides a soft, warm ambiance, highlighting the wood grain and creating an inviting atmosphere.</p>
+        <p class="pullquote">"Elevating the media wall" — design layout by Azure &amp; Verdant Lifestyle.<cite>Interiors Illustrated</cite></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOODBOARD ================= -->
+<section id="moodboard" class="moodboard">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">The Moodboard</div>
+      <h2>Pages We're Saving</h2>
+    </div>
+    <p class="moodboard-intro">Not every idea makes it into an issue fully formed. Some pages get pinned to the wall instead, kept for what they might become — a layout worth borrowing, a vignette worth revisiting, a styling idea still looking for its final photograph.</p>
+    <div class="corkboard">
+      <figure class="pinned">
+        <img src="images/moodboard-gallery.jpg" alt="A saved clipping of a gallery wall styled with a pop-art portrait, animal-print prints, and a silver Buddha statue">
+        <figcaption>A gallery wall that holds pop art, animal print, and a quiet silver Buddha without feeling crowded.</figcaption>
+      </figure>
+      <figure class="pinned">
+        <img src="images/moodboard-vignette.jpg" alt="A saved clipping of a silver Buddha statue on a rotating wood tray, styled on a sage green hexagon-tile credenza">
+        <figcaption>A rotating wood tray turns one corner of a credenza into its own still life.</figcaption>
+      </figure>
+      <figure class="pinned">
+        <img src="images/moodboard-barcart.jpg" alt="A saved clipping of a carved ceramic pitcher and a crystal decanter styled on a bar cart">
+        <figcaption>A carved pitcher and a crystal decanter, staged for a bar cart that means business.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PALETTE / COLOPHON ================= -->
+<section id="palette" class="tint">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div class="eyebrow">The Palette</div>
+      <h2>Colors of This Issue</h2>
+      <p style="margin-top:14px;color:#4b544f;">The five tones that carry this issue, and where they tend to show up in a room.</p>
+    </div>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:var(--navy);"></div>
+        <h3>Azure Deep</h3>
+        <div class="hex">#15263D</div>
+        <p>Cabinetry, evening light, the shade a white wall turns after dusk.</p>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:var(--sage);"></div>
+        <h3>Verdant</h3>
+        <div class="hex">#788876</div>
+        <p>Foliage, linen, the color a garden holds onto through winter.</p>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:var(--ivory);border:1px solid rgba(21,38,61,0.14);"></div>
+        <h3>Ivory Ground</h3>
+        <div class="hex">#F3EEE4</div>
+        <p>Walls, paper, the neutral every other color is measured against.</p>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:var(--brass);"></div>
+        <h3>Brass</h3>
+        <div class="hex">#B08A4A</div>
+        <p>Hardware, picture frames, a single warm edge in a cool room.</p>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:var(--mustard);"></div>
+        <h3>Mustard Ochre</h3>
+        <div class="hex">#B8832C</div>
+        <p>A velvet sofa, a book spine, a deliberate accent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="brand">Azure <span>&amp;</span> Verdant<br><small style="letter-spacing:0.28em;font-size:10px;">LIFESTYLE</small></div>
+      <div class="masthead-credits">
+        <div><b>Editor-in-Chief</b>Your Name Here</div>
+        <div><b>Design &amp; Styling</b>Azure &amp; Verdant Lifestyle</div>
+        <div><b>Issue</b>No. 1 — Quiet Luxury</div>
+      </div>
+    </div>
+    <div class="fine">© <span id="year"></span> Azure &amp; Verdant LIFESTYLE. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Missing-image handling: turns a broken <img> into a clearly labeled placeholder card
+document.querySelectorAll('.editorial-photo').forEach(function(img){
+  img.addEventListener('error', function(){
+    this.closest('.photo').classList.add('img-missing');
+  });
+});
+
+// Scroll progress / palette color bar
+var fill = document.getElementById('colorbarFill');
+function updateBar(){
+  var h = document.documentElement;
+  var scrolled = h.scrollTop || document.body.scrollTop;
+  var height = h.scrollHeight - h.clientHeight;
+  var pct = height > 0 ? (scrolled / height) * 100 : 0;
+  fill.style.width = pct + '%';
+}
+document.addEventListener('scroll', updateBar, {passive:true});
+updateBar();
+
+// Reveal-on-scroll
+var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!prefersReduced && 'IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
